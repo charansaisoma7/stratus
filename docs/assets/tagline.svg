@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="689" height="60" viewBox="0 0 689 60" role="img" aria-labelledby="t">
+  <title id="t">Upload, preview and share without the clutter. Folders, trash and search that keep up with you. Public links that expire when you say so.</title>
+  <style>
+    text { font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace; font-size: 22px; font-weight: 600; fill: #5b8def; }
+    .caret { fill: #5b8def; }
+    @keyframes type0 {
+      0%, 0.00% { transform: scaleX(0); }
+      14.00%, 28.33% { transform: scaleX(1); }
+      33.33%, 100% { transform: scaleX(0); }
+    }
+    @keyframes caret0 {
+      0.00% { transform: translateX(0); opacity: 1; }
+      14.00%, 28.33% { transform: translateX(607.2px); opacity: 1; }
+      33.33% { transform: translateX(0); opacity: 1; }
+      33.34%, 100% { opacity: 0; }
+    }
+    .clip0 { animation: type0 12.0s steps(46, end) infinite; transform-origin: 24px 0; transform-box: view-box; }
+    .caret0 { animation: caret0 12.0s steps(46, end) infinite; opacity: 0; }
+    @keyframes type1 {
+      0%, 33.33% { transform: scaleX(0); }
+      47.33%, 61.67% { transform: scaleX(1); }
+      66.67%, 100% { transform: scaleX(0); }
+    }
+    @keyframes caret1 {
+      0%, 33.32% { transform: translateX(0); opacity: 0; }
+      33.33% { transform: translateX(0); opacity: 1; }
+      47.33%, 61.67% { transform: translateX(633.6px); opacity: 1; }
+      66.67% { transform: translateX(0); opacity: 1; }
+      66.68%, 100% { opacity: 0; }
+    }
+    .clip1 { animation: type1 12.0s steps(48, end) infinite; transform-origin: 24px 0; transform-box: view-box; }
+    .caret1 { animation: caret1 12.0s steps(48, end) infinite; opacity: 0; }
+    @keyframes type2 {
+      0%, 66.67% { transform: scaleX(0); }
+      80.67%, 95.00% { transform: scaleX(1); }
+      100.00%, 100% { transform: scaleX(0); }
+    }
+    @keyframes caret2 {
+      0%, 66.66% { transform: translateX(0); opacity: 0; }
+      66.67% { transform: translateX(0); opacity: 1; }
+      80.67%, 95.00% { transform: translateX(541.2px); opacity: 1; }
+      100.00% { transform: translateX(0); opacity: 1; }
+      100.00%, 100% { opacity: 0; }
+    }
+    .clip2 { animation: type2 12.0s steps(41, end) infinite; transform-origin: 24px 0; transform-box: view-box; }
+    .caret2 { animation: caret2 12.0s steps(41, end) infinite; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .clip0 { animation: none; transform: none; }
+      .clip1, .clip2 { animation: none; transform: scaleX(0); }
+      .caret { animation: none; opacity: 0; }
+    }
+  </style>
+  <clipPath id="c0"><rect class="clip0" x="24" y="8" width="607.2" height="44"/></clipPath>
+  <text x="24" y="40" clip-path="url(#c0)" textLength="607.2" lengthAdjust="spacingAndGlyphs">Upload, preview and share without the clutter.</text>
+  <rect class="caret caret0" x="25" y="18" width="2.5" height="28" rx="1"/>
+  <clipPath id="c1"><rect class="clip1" x="24" y="8" width="633.6" height="44"/></clipPath>
+  <text x="24" y="40" clip-path="url(#c1)" textLength="633.6" lengthAdjust="spacingAndGlyphs">Folders, trash and search that keep up with you.</text>
+  <rect class="caret caret1" x="25" y="18" width="2.5" height="28" rx="1"/>
+  <clipPath id="c2"><rect class="clip2" x="24" y="8" width="541.2" height="44"/></clipPath>
+  <text x="24" y="40" clip-path="url(#c2)" textLength="541.2" lengthAdjust="spacingAndGlyphs">Public links that expire when you say so.</text>
+  <rect class="caret caret2" x="25" y="18" width="2.5" height="28" rx="1"/>
+</svg>

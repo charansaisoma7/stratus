@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Stratus design tokens
+ * ---------------------
+ * Spacing follows an 8-pt grid: Tailwind's default spacing scale is 4px per
+ * step, so use even steps (2, 4, 6, 8, 10, 12 ...) for layout. Odd steps are
+ * reserved for optical adjustments inside small controls.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-familjen);
+  --font-heading: var(--font-familjen);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* File-type palette: the same hue identifies a type everywhere. */
+  --color-ft-document: var(--ft-document);
+  --color-ft-image: var(--ft-image);
+  --color-ft-media: var(--ft-media);
+  --color-ft-other: var(--ft-other);
+  --color-ft-folder: var(--ft-folder);
+  --color-warning: var(--warning);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light: cool overcast morning */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f2f5fa;
+  --foreground: #0f1a2e;
+  --card: rgb(255 255 255 / 0.72);
+  --card-foreground: #0f1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a2e;
+  --primary: #2f6fdb;
+  --primary-foreground: #ffffff;
+  --secondary: #e3e9f3;
+  --secondary-foreground: #0f1a2e;
+  --muted: #e6ebf3;
+  --muted-foreground: #4f5c73;
+  --accent: #e3ebf8;
+  --accent-foreground: #0f1a2e;
+  --destructive: #c8372d;
+  --border: rgb(15 26 46 / 0.1);
+  --input: rgb(15 26 46 / 0.14);
+  --ring: #2f6fdb;
+
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.85);
+  --glass-border: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 8px 24px -12px rgb(30 50 90 / 0.18);
+
+  --strata-1: rgb(142 197 255 / 0.5);
+  --strata-2: rgb(196 181 253 / 0.35);
+  --strata-3: rgb(255 196 160 / 0.32);
+
+  --ft-document: #4f5fe0;
+  --ft-image: #d9483b;
+  --ft-media: #b7700a;
+  --ft-other: #0f8f84;
+  --ft-folder: #4a6a9b;
+
+  /*
+   * Chart marks. Validated with the dataviz palette checks in the order
+   * document, image, other, media (red and amber never touch: they can't be
+   * told apart under deuteranopia). Light reuses the icon colors; dark has
+   * its own darker steps so fills sit in the dark-surface lightness band.
+   */
+  --viz-document: var(--ft-document);
+  --viz-image: var(--ft-image);
+  --viz-other: var(--ft-other);
+  --viz-media: var(--ft-media);
+  --viz-trash: #7b869b;
+  --warning: #b25f00;
+
+  --chart-1: var(--ft-document);
+  --chart-2: var(--ft-image);
+  --chart-3: var(--ft-media);
+  --chart-4: var(--ft-other);
+  --chart-5: var(--primary);
+
+  --sidebar: rgb(255 255 255 / 0.55);
+  --sidebar-foreground: #0f1a2e;
+  --sidebar-primary: #2f6fdb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgb(47 111 219 / 0.1);
+  --sidebar-accent-foreground: #0f1a2e;
+  --sidebar-border: rgb(15 26 46 / 0.08);
+  --sidebar-ring: #2f6fdb;
+}
+
+/* Dark (default): night above the cloud layer */
+.dark {
+  --background: #0d1426;
+  --foreground: #e6ecf7;
+  --card: rgb(255 255 255 / 0.04);
+  --card-foreground: #e6ecf7;
+  --popover: #141d33;
+  --popover-foreground: #e6ecf7;
+  --primary: #8ec5ff;
+  --primary-foreground: #0d1426;
+  --secondary: #1b2540;
+  --secondary-foreground: #e6ecf7;
+  --muted: #18213a;
+  --muted-foreground: #9aa7c0;
+  --accent: #1d2a48;
+  --accent-foreground: #e6ecf7;
+  --destructive: #ff7a6e;
+  --border: rgb(180 200 255 / 0.1);
+  --input: rgb(180 200 255 / 0.14);
+  --ring: #8ec5ff;
+
+  --glass: rgb(22 32 58 / 0.55);
+  --glass-strong: rgb(22 32 58 / 0.82);
+  --glass-border: rgb(180 200 255 / 0.1);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+
+  --strata-1: rgb(70 120 220 / 0.34);
+  --strata-2: rgb(130 100 220 / 0.26);
+  --strata-3: rgb(240 150 110 / 0.16);
+
+  --ft-document: #8b9cff;
+  --ft-image: #ff8a7a;
+  --ft-media: #f5b94a;
+  --ft-other: #4fd1c5;
+  --ft-folder: #9fb7d9;
+
+  --viz-document: #6f7ef0;
+  --viz-image: #e5594b;
+  --viz-other: #1f9e93;
+  --viz-media: #c98a1c;
+  --viz-trash: #66728c;
+  --warning: #f5b94a;
+
+  --sidebar: rgb(13 20 38 / 0.6);
+  --sidebar-foreground: #e6ecf7;
+  --sidebar-primary: #8ec5ff;
+  --sidebar-primary-foreground: #0d1426;
+  --sidebar-accent: rgb(142 197 255 / 0.1);
+  --sidebar-accent-foreground: #e6ecf7;
+  --sidebar-border: rgb(180 200 255 / 0.08);
+  --sidebar-ring: #8ec5ff;
+}
+
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  /* Prefixed first: the minifier keeps only the last of the pair. */
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+@utility glass-strong {
+  background-color: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  /* Prefixed first: the minifier keeps only the last of the pair. */
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+@utility hover-lift {
+  transition:
+    transform 200ms var(--ease-out-soft),
+    box-shadow 200ms var(--ease-out-soft);
+  &:hover {
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+@keyframes strata-drift {
+  from {
+    transform: translate3d(-4%, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

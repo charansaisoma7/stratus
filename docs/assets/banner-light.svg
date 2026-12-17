@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">Stratus</title>
+  <desc id="d">Cloud storage, in layers. Three drifting strata bands beside the Stratus wordmark.</desc>
+  <style>
+    .band { animation: drift 18s ease-in-out infinite alternate; transform-box: fill-box; }
+    .b2 { animation-duration: 23s; animation-delay: -6s; }
+    .b3 { animation-duration: 28s; animation-delay: -11s; }
+    .rise { animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .rise.r2 { animation-delay: 0.15s; }
+    @keyframes drift { from { transform: translateX(-36px); } to { transform: translateX(36px); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .band, .rise { animation: none; } }
+    text { font-family: "Familjen Grotesk", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f8fc"/>
+      <stop offset="1" stop-color="#e4ebf7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="rgb(47 111 219 / 0.12)"/>
+      <stop offset="1" stop-color="rgb(47 111 219 / 0.12)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#8EC5FF"/><stop offset="1" stop-color="#B9A6FF"/></linearGradient>
+    <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#6E9CF0"/><stop offset="1" stop-color="#8EC5FF"/></linearGradient>
+    <linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#F5B98A"/><stop offset="1" stop-color="#F7CFA8"/></linearGradient>
+    <clipPath id="frame"><rect width="1280" height="320" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="320" fill="url(#bg)"/>
+    <rect width="1280" height="320" fill="url(#glow)"/>
+    <!-- The logo's three strata, scaled up and drifting -->
+    <rect class="band" x="700" y="78" width="520" height="44" rx="22" fill="url(#ga)" opacity="0.85"/>
+    <rect class="band b2" x="600" y="144" width="580" height="44" rx="22" fill="url(#gb)" opacity="0.7"/>
+    <rect class="band b3" x="660" y="210" width="440" height="44" rx="22" fill="url(#gc)" opacity="0.75"/>
+    <g class="rise">
+      <g transform="translate(72 112) scale(3)">
+        <rect x="9" y="6" width="19" height="5" rx="2.5" fill="url(#ga)"/>
+        <rect x="4" y="13.5" width="22" height="5" rx="2.5" fill="url(#gb)" opacity="0.9"/>
+        <rect x="7" y="21" width="17" height="5" rx="2.5" fill="#F5B98A" opacity="0.85"/>
+      </g>
+      <text x="184" y="190" font-size="92" font-weight="700" letter-spacing="-3" fill="#0f1a2e">Stratus</text>
+    </g>
+    <text class="rise r2" x="78" y="246" font-size="26" fill="#4f5c73">Cloud storage, in layers.</text>
+  </g>
+</svg>

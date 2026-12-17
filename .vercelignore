@@ -1,0 +1,15 @@
+# Never upload local secrets or build output
+.env*
+!.env.example
+.next
+node_modules
+.claude
+.vercel
+coverage
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+# Not needed to build the app
+docs/assets
+tests
+.github
